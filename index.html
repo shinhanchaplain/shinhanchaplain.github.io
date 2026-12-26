@@ -183,6 +183,15 @@
                         </a>
                     </div>
 
+                    <!-- Book intro video (2026-12-26, K-016) -->
+                    <div class="mb-6 max-w-[280px]">
+                        <p class="text-sm font-semibold text-bookgold mb-2" data-i18n="fb_video_cap">28초로 보는 책 소개</p>
+                        <div class="relative rounded-2xl overflow-hidden border border-white/20 shadow-lg">
+                            <video id="bookIntro" src="book-intro.mp4" poster="book-intro.jpg" class="w-full block cursor-pointer" style="aspect-ratio:9/16" autoplay muted loop playsinline preload="metadata" aria-label="책 소개 영상"></video>
+                            <button id="bookIntroSound" type="button" class="absolute right-3 bottom-3 px-3 py-2 rounded-full bg-black/70 text-white text-xs font-semibold"><span id="bookIntroOff" data-i18n="fb_video_on">소리 켜기</span><span id="bookIntroOn" class="hidden" data-i18n="fb_video_off">소리 끄기</span></button>
+                        </div>
+                    </div>
+
                     <p class="text-xs sm:text-sm text-blue-200/85 leading-relaxed" data-i18n="fb_guide_note">
                         추천 선택: PC·태블릿 옆에 띄워 프롬프트 57개를 복사해 바로 실습하실 분은 전자책(PDF · 4.12MB · 15,000원)을, 연구비·부서비 집행 및 학과 비치·연수 교재는 정식 ISBN 종이책(A5 컬러 252쪽 · 22,000원)을 추천합니다.
                     </p>
@@ -599,6 +608,9 @@
                 fb_cta_ebook: "전자책(PDF) 구매하기 (부크크 · 15,000원)",
                 fb_cta_paper: "종이책 구매하기 (부크크 · 22,000원)",
                 fb_cta_group: "단체 구매 · 연수 문의",
+                fb_video_cap: "28초로 보는 책 소개",
+                fb_video_on: "소리 켜기",
+                fb_video_off: "소리 끄기",
                 fb_guide_note: "추천 선택: PC·태블릿 옆에 띄워 프롬프트 57개를 복사해 바로 실습하실 분은 전자책(PDF · 4.12MB · 15,000원)을, 연구비·부서비 집행 및 학과 비치·연수 교재는 정식 ISBN 종이책(A5 컬러 252쪽 · 22,000원)을 추천합니다.",
                 fb_toc_title: "한눈에 보는 6부 27장 구성",
                 fb_toc_sub: "개인 업무 자동화부터 학과·대학 전체의 AI 전환까지 단계별로 완성합니다.",
@@ -709,6 +721,9 @@
                 fb_cta_ebook: "Buy E-Book PDF (BOOKK · 15,000 KRW)",
                 fb_cta_paper: "Buy Paperback (BOOKK · 22,000 KRW)",
                 fb_cta_group: "Bulk Order & Training Inquiry",
+                fb_video_cap: "Book intro in 28 seconds",
+                fb_video_on: "Sound on",
+                fb_video_off: "Sound off",
                 fb_guide_note: "Guide: Choose the E-Book (PDF · 4.12MB · 15,000 KRW) for side-by-side copy-paste practice of all 57 prompts; choose the official ISBN Paperback (A5 color 252p · 22,000 KRW) for department budgets, libraries, and workshops.",
                 fb_toc_title: "Inside the Book: 6 Parts, 27 Chapters",
                 fb_toc_sub: "From personal workflow automation to department-wide AI transformation.",
@@ -819,6 +834,9 @@
                 fb_cta_ebook: "购买电子书 PDF (BOOKK · 15,000韩元)",
                 fb_cta_paper: "购买纸质书 (BOOKK · 22,000韩元)",
                 fb_cta_group: "团购与机构培训咨询",
+                fb_video_cap: "28秒了解本书",
+                fb_video_on: "打开声音",
+                fb_video_off: "关闭声音",
                 fb_guide_note: "选购建议：推荐电子书（PDF · 4.12MB · 15,000韩元），方便在电脑旁随时复制 57 个提示词实操；科研经费、部门采购及培训教材推荐正式 ISBN 纸质书（A5 彩印 252 页 · 22,000韩元）。",
                 fb_toc_title: "全书 6 部 27 章结构一览",
                 fb_toc_sub: "从个人业务自动化到院系与全校的 AI 转型实践。",
@@ -1014,6 +1032,19 @@
                 observer.observe(section);
             });
         });
+
+        (() => {
+            const v = document.getElementById('bookIntro');
+            const toggle = () => {
+                v.muted = !v.muted;
+                if (!v.muted) { v.currentTime = 0; }
+                v.play().catch(() => {});
+                document.getElementById('bookIntroOff').classList.toggle('hidden', !v.muted);
+                document.getElementById('bookIntroOn').classList.toggle('hidden', v.muted);
+            };
+            v.addEventListener('click', toggle);
+            document.getElementById('bookIntroSound').addEventListener('click', toggle);
+        })();
     </script>
 </body>
 </html>
